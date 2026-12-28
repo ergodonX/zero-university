@@ -1,0 +1,422 @@
+window.business = [
+  [
+    "Quant Trader",
+    "Build and audit a reproducible paper trading experiment.",
+    "Python Programming for Economics and Finance",
+    "https://python-programming.quantecon.org/",
+    "QuantEcon/QuantEcon.py",
+    [
+      "Python basics|Generate synthetic prices with a fixed seed and save them in a dated table.",
+      "Market data|Clean a sample price history and report missing sessions, duplicates and unusual jumps.",
+      "Returns|Calculate daily returns and chart the difference between arithmetic averages and compounded growth.",
+      "Probability|Simulate a thousand random paths and plot their distribution of ending balances.",
+      "Hypothesis|Write a research note specifying one measurable signal and a clear rejection rule.",
+      "Backtesting|Build a paper ledger using yesterday’s signal and today’s hypothetical execution price.",
+      "Trading costs|Add three transaction cost scenarios and graph their impact on simulated outcomes.",
+      "Risk measures|Calculate peak drawdown and recovery time for every scenario in your notebook.",
+      "Bias checks|Create automated checks for future data leakage and changing sample membership over time.",
+      "Validation|Freeze model parameters and compare performance against a simple baseline on unseen dates.",
+      "Stress tests|Replay a synthetic price shock and document which assumptions break during the experiment.",
+      "Research portfolio|Publish the notebook, reproducible environment, limitations and a one-page summary of negative findings."
+    ]
+  ],
+  [
+    "Startup Founder",
+    "Turn a customer problem into a tested prototype and a launch plan.",
+    "Startup School",
+    "https://www.startupschool.org/",
+    "formbricks/formbricks",
+    [
+      "Problem selection|Collect ten frustrating workflows and rank them by frequency and cost to users.",
+      "Interviews|Conduct five interviews about recent workarounds and summarize recurring behavior using anonymous notes.",
+      "Customer focus|Define one early customer group and draw a map of its buying process.",
+      "Alternatives|Compare five existing solutions and identify one task that customers still do manually.",
+      "Offer|Write a landing page with one concrete outcome and a clear invitation to participate.",
+      "Prototype|Build a clickable walkthrough of the shortest path to your proposed product outcome.",
+      "Usability|Observe three volunteers using the prototype and log every place they get stuck.",
+      "Pilot|Deliver the core service manually and track completion time for each pilot participant.",
+      "Unit economics|Estimate costs per customer and build a sensitivity table for three pricing options.",
+      "Acquisition|Run a small opt-in outreach experiment and compare responses across two audience segments.",
+      "Retention|Review repeat usage and write a decision memo on which feature deserves another iteration.",
+      "Launch portfolio|Package the prototype, interview evidence, pilot results and launch checklist into a founder case study."
+    ]
+  ],
+  [
+    "Investment Banker",
+    "Construct a valuation workbook and a mock transaction presentation.",
+    "Principles of Finance",
+    "https://openstax.org/details/books/principles-finance",
+    "dgunning/edgartools",
+    [
+      "Company research|Select a public company and document its business segments using the latest annual filing.",
+      "Statement links|Connect historical statements in a spreadsheet and add a balance sheet reconciliation check.",
+      "Operating drivers|Break revenue into volume and price components and document any missing information explicitly.",
+      "Forecasts|Create three operating scenarios with visible assumptions for growth, expenses and working capital.",
+      "Peer selection|Choose five comparable companies and justify each inclusion using business mix and scale.",
+      "Valuation multiples|Calculate enterprise value multiples using a consistent observation date and normalized earnings definitions.",
+      "Discounted cash flow|Build a simplified cash flow model and chart its sensitivity to discount rates.",
+      "Transaction research|Summarize three announced acquisitions using public documents and flag unavailable deal terms separately.",
+      "Deal mechanics|Model a fictional purchase using cash and shares and reconcile the funding schedule.",
+      "Synergies|Estimate integration costs and compare the timing of savings across two hypothetical scenarios.",
+      "Pitch materials|Design six slides explaining the transaction rationale, valuation range, weaknesses and unresolved questions.",
+      "Deal portfolio|Publish a mock pitch book with a linked workbook, source notes and model checks."
+    ]
+  ],
+  [
+    "Financial Analyst",
+    "Build a budget, variance dashboard and rolling forecast for a fictional firm.",
+    "Principles of Accounting, Volume 1",
+    "https://openstax.org/details/books/principles-financial-accounting",
+    "pandas-dev/pandas",
+    [
+      "Spreadsheet design|Set up separate input, calculation and reporting sheets with consistent units and date labels.",
+      "Historical statements|Import sample monthly accounts and reconcile revenue totals against the underlying transaction records.",
+      "Cost behavior|Classify operating expenses and graph estimated fixed and variable costs against output volume.",
+      "Revenue planning|Build a customer revenue schedule using starting customers, additions, departures and monthly prices.",
+      "Headcount|Create a staffing budget that tracks hiring dates, salaries and benefits by department.",
+      "Cash planning|Translate payment delays into a thirteen-week cash schedule and identify low balance weeks.",
+      "Annual budget|Combine departmental plans into a monthly operating budget with clearly identified assumption owners.",
+      "Variance analysis|Explain a missed revenue target with a bridge separating price and volume effects.",
+      "Forecast updates|Replace completed periods with actuals and extend the rolling forecast by one quarter.",
+      "Automation|Use pandas to combine recurring monthly exports and flag unexpected changes in columns.",
+      "Reporting|Build a management dashboard with budget comparisons and short explanations for material deviations.",
+      "Planning portfolio|Present the workbook and dashboard alongside a concise monthly review for an imagined leadership team."
+    ]
+  ],
+  [
+    "Economist",
+    "Investigate an economic question with public data and a reproducible research brief.",
+    "Quantitative Economics with Python",
+    "https://python.quantecon.org/",
+    "QuantEcon/lecture-python.myst",
+    [
+      "Research design|Choose a local economic question and define the population, outcome and observation period.",
+      "Measurement|Collect two public time series and document their units, revisions and sampling methods.",
+      "Real values|Convert nominal values into constant prices and explain your choice of base year.",
+      "Descriptive analysis|Chart trends by region and annotate important gaps or changes in measurement methods.",
+      "Microeconomics|Plot a simple demand model and compare responses to two hypothetical price changes.",
+      "Macroeconomics|Build a timeline comparing inflation and unemployment through one historical business cycle.",
+      "Regression|Fit a simple relationship and interpret its coefficients in the original measurement units.",
+      "Uncertainty|Construct confidence intervals and show how estimates change with a smaller data sample.",
+      "Causal reasoning|Draw a causal diagram and identify competing explanations for your main observed relationship.",
+      "Robustness|Repeat the analysis using another period and record where the conclusions materially differ.",
+      "Policy writing|Draft a two-page brief comparing policy options and separating evidence from judgment.",
+      "Research portfolio|Release a reproducible notebook, source dictionary and illustrated brief with an accessible abstract."
+    ]
+  ],
+  [
+    "Accountant",
+    "Complete a fictional company’s books from journal entries through annual close.",
+    "Principles of Accounting, Volume 1",
+    "https://openstax.org/details/books/principles-financial-accounting",
+    "beancount/beancount",
+    [
+      "Chart of accounts|Set up a fictional store’s accounts and label each account by statement and type.",
+      "Double entry|Record twenty sample transactions and verify that total debits equal total credits.",
+      "Ledger posting|Post journal entries to individual accounts and produce a preliminary trial balance.",
+      "Bank reconciliation|Compare a mock bank statement with the ledger and identify outstanding payments and deposits.",
+      "Receivables|Prepare an aging report from sample invoices and document disputed or overdue balances.",
+      "Payables|Match purchase orders, supplier invoices and delivery records in an exception tracking sheet.",
+      "Inventory|Calculate closing inventory and cost of goods sold using two alternative costing methods.",
+      "Fixed assets|Create a depreciation schedule and reconcile annual changes to the fixed asset register.",
+      "Adjustments|Prepare adjusting entries for prepaid expenses, accrued wages and income received in advance.",
+      "Statements|Produce linked financial statements and verify that closing cash agrees with the ledger.",
+      "Internal controls|Design a monthly close checklist assigning responsibilities and recording evidence for each review.",
+      "Accounting portfolio|Publish an anonymized practice ledger with reconciliations, statements and a year-end close report."
+    ]
+  ],
+  [
+    "Risk Analyst",
+    "Create a risk register, stress scenarios and a monitoring dashboard.",
+    "Principles of Finance",
+    "https://openstax.org/details/books/principles-finance",
+    "bashtage/arch",
+    [
+      "Risk inventory|Map a fictional business process and identify ten ways it could experience losses.",
+      "Exposure data|Prepare a table linking each exposure to a business owner and measurement unit.",
+      "Scoring|Define explicit likelihood and impact scales and justify ratings for each identified event.",
+      "Concentration|Calculate exposure shares by customer and visualize the effect of losing the largest account.",
+      "Loss distributions|Simulate a year of operational losses and plot the frequency of extreme outcomes.",
+      "Volatility|Compare rolling volatility estimates across two windows using a public historical data sample.",
+      "Scenario design|Write three stress narratives and translate each into measurable changes in business assumptions.",
+      "Stress testing|Calculate scenario losses and identify which assumptions drive the largest changes in results.",
+      "Controls|Map preventive and detective controls onto the register and assign follow-up dates for gaps.",
+      "Monitoring|Build an indicator dashboard with thresholds, escalation owners and documented data update frequencies.",
+      "Validation|Compare prior forecasts against a held-out period and explain false alarms and missed events.",
+      "Risk portfolio|Compile the register, model tests and dashboard into a mock quarterly risk committee pack."
+    ]
+  ],
+  [
+    "Portfolio Manager",
+    "Evaluate a hypothetical fund against a benchmark using historical data.",
+    "Principles of Finance",
+    "https://openstax.org/details/books/principles-finance",
+    "PyPortfolio/PyPortfolioOpt",
+    [
+      "Mandate|Draft a fictional fund mandate defining its objective, time horizon and reporting constraints.",
+      "Data preparation|Align historical return series and document how missing dates and distributions are treated.",
+      "Benchmark|Construct a fixed-weight comparison index and justify its role in the research exercise.",
+      "Diversification|Calculate a correlation matrix and compare asset relationships across two different historical periods.",
+      "Allocation|Model three hypothetical allocation rules and summarize their resulting concentration by asset class.",
+      "Constraints|Compare simulated allocations before and after applying position limits to the same dataset.",
+      "Rebalancing|Create quarterly and annual rebalancing ledgers and compare turnover under identical transaction costs.",
+      "Attribution|Separate portfolio differences into allocation and selection effects in a historical attribution table.",
+      "Drawdowns|Plot underwater periods and compare recovery times for the modeled fund and benchmark.",
+      "Stress review|Replay a historical disruption and document where the model understates uncertainty or liquidity costs.",
+      "Reporting|Draft a monthly factsheet explaining benchmark differences, assumptions and sources of estimation error.",
+      "Fund portfolio|Publish an educational fund review with reproducible calculations, benchmark charts and methodology notes."
+    ]
+  ],
+  [
+    "Business Analyst",
+    "Turn a messy order process into documented requirements and a working dashboard.",
+    "SQL Tutorial",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    "metabase/metabase",
+    [
+      "Stakeholders|Identify participants in a fictional order workflow and map their responsibilities and decisions.",
+      "Discovery|Write an interview guide and turn three practice interviews into a structured problem statement.",
+      "Process mapping|Draw the current order journey and mark delays, duplicate work and manual handoffs.",
+      "Requirements|Translate stakeholder requests into prioritized requirements with measurable acceptance criteria for each item.",
+      "Data modeling|Sketch relationships between customers, orders and refunds and document the identifiers connecting them.",
+      "SQL basics|Write queries that count orders and calculate average processing time by sales channel.",
+      "Data quality|Find missing customer identifiers and conflicting order statuses and propose validation rules for both.",
+      "Performance metrics|Define fulfillment metrics with precise denominators and build a weekly dashboard for operations.",
+      "Future process|Design a revised workflow that eliminates one bottleneck and accounts for exceptional orders.",
+      "Acceptance testing|Prepare test cases covering normal orders, partial refunds, cancellations and duplicate customer records.",
+      "Business case|Compare expected implementation effort with estimated hours saved under conservative and optimistic assumptions.",
+      "Analysis portfolio|Deliver a requirements pack, workflow diagrams and dashboard linked through a traceability matrix."
+    ]
+  ],
+  [
+    "Product Manager",
+    "Take one product feature from discovery through a measured pilot.",
+    "GitLab Product Handbook",
+    "https://handbook.gitlab.com/handbook/product/",
+    "makeplane/plane",
+    [
+      "Product teardown|Choose a familiar app and diagram the actions leading to its first useful result.",
+      "Discovery|Interview five volunteers about a recurring problem and group their accounts by underlying need.",
+      "Opportunity sizing|Estimate how often the problem occurs and document uncertainties in a short opportunity brief.",
+      "Success criteria|Define a primary outcome and two guardrail metrics with clear measurement windows for each.",
+      "Prioritization|Rank five possible solutions using impact, confidence and effort and explain your preferred tradeoff.",
+      "Specification|Write a product brief covering required behavior, excluded features and three important edge cases.",
+      "Prototype|Build a low-fidelity flow and observe users attempting the central task without guidance.",
+      "Backlog|Break the revised flow into small deliverable stories and document dependencies and acceptance tests.",
+      "Instrumentation|Draft an event dictionary covering user actions, expected properties and data quality checks.",
+      "Pilot|Run a small prototype pilot and compare user completion rates against the original flow.",
+      "Roadmap|Choose which improvements to pursue next and communicate the evidence behind each decision.",
+      "Product portfolio|Present the feature journey with interview findings, prototype revisions and a transparent pilot readout."
+    ]
+  ],
+  [
+    "Project Manager",
+    "Plan and deliver a small community project with a documented handover.",
+    "Project Management",
+    "https://opentextbc.ca/projectmanagement/",
+    "opf/openproject",
+    [
+      "Project charter|Choose a small community event and define its purpose, sponsor, constraints and success criteria.",
+      "Scope|List deliverables and exclusions and agree on a clear definition of completion for each.",
+      "Work breakdown|Divide deliverables into tasks that can each be assigned to one named owner.",
+      "Scheduling|Link task dependencies in a timeline and identify the sequence controlling the delivery date.",
+      "Budget|Estimate labor and material costs and set aside a documented allowance for uncertainty.",
+      "Team planning|Create a responsibility matrix and check for people assigned to overlapping critical tasks.",
+      "Risk planning|Record likely disruptions and assign an owner, trigger and contingency action to each.",
+      "Communication|Draft a weekly update template and define escalation routes for urgent delivery issues.",
+      "Change control|Evaluate a mock scope change and document its impact on schedule, cost and staffing.",
+      "Execution|Run a small project milestone and record task completion, blockers and decisions each day.",
+      "Handover|Prepare operating instructions and collect confirmation that the recipient can use each deliverable.",
+      "Delivery portfolio|Publish a project retrospective comparing planned dates, actual costs and lessons from delivery."
+    ]
+  ],
+  [
+    "Marketing Strategist",
+    "Develop an evidence-based campaign plan and a creative brief for one brand.",
+    "Principles of Marketing",
+    "https://openstax.org/details/books/principles-marketing",
+    "apache/superset",
+    [
+      "Market mapping|Select a product category and chart five competitors by audience, price and positioning.",
+      "Audience research|Analyze public reviews and extract recurring purchase motives, complaints and alternatives in customer language.",
+      "Segmentation|Define three distinct buyer groups and select one using reach, need and product fit.",
+      "Positioning|Write a positioning statement and identify credible proof for each benefit it promises.",
+      "Customer journey|Map discovery, evaluation and purchase and mark unanswered questions at each stage.",
+      "Channel planning|Compare three distribution channels using audience fit, creative requirements and expected operating effort.",
+      "Creative direction|Draft a campaign brief with one audience insight, one promise and supporting evidence.",
+      "Content planning|Build a four-week editorial calendar linking every asset to a specific customer question.",
+      "Budgeting|Allocate a fictional campaign budget across channels and model responses to changing acquisition costs.",
+      "Measurement|Define campaign tracking parameters and build a report separating awareness from qualified customer actions.",
+      "Concept testing|Show two campaign concepts to volunteers and record which messages they accurately recall.",
+      "Strategy portfolio|Present research, positioning, creative assets and a measurement plan in one illustrated campaign deck."
+    ]
+  ],
+  [
+    "SEO Specialist",
+    "Audit a small site and publish a measurable organic search improvement plan.",
+    "SEO Starter Guide",
+    "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+    "GoogleChrome/lighthouse",
+    [
+      "Site inventory|List pages on a site you control and record their titles, purpose and status.",
+      "Search intent|Group thirty related queries by likely intent and assign each group a useful destination.",
+      "Information architecture|Draw a navigation hierarchy and identify important pages requiring too many clicks to reach.",
+      "Indexing|Review your sitemap and indexing directives and record discrepancies between intended and observed coverage.",
+      "Page titles|Rewrite five page titles and descriptions to describe each page’s distinctive value accurately.",
+      "Content quality|Revise one article with original examples, stronger evidence and answers to overlooked reader questions.",
+      "Internal links|Add descriptive links between related pages and check whether previously isolated pages become reachable.",
+      "Performance|Run Lighthouse on three templates and prioritize improvements by measured loading and accessibility issues.",
+      "Structured data|Add appropriate structured data to one eligible page and validate it against visible content.",
+      "Reporting|Build a baseline report from available search data and clearly label any sample figures.",
+      "Evaluation|Compare two equivalent reporting periods and note seasonal effects or concurrent changes affecting interpretation.",
+      "Search portfolio|Publish a before-and-after audit with implementation screenshots, measured outcomes and unresolved technical issues."
+    ]
+  ],
+  [
+    "Copywriter",
+    "Create a coherent set of landing page, email and advertising samples.",
+    "Writing for GOV.UK",
+    "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+    "vale-cli/vale",
+    [
+      "Voice analysis|Compare three brands selling similar products and annotate differences in rhythm, vocabulary and tone.",
+      "Customer language|Collect recurring phrases from public reviews and organize them by frustration, desire and objection.",
+      "Brief writing|Define a specific reader, desired action, supporting evidence and constraints for a fictional client.",
+      "Headlines|Write twenty headlines from four different angles and shortlist five with clear supporting reasons.",
+      "Benefits|Translate a feature list into concrete customer outcomes and remove claims lacking credible support.",
+      "Landing page|Draft a full page that moves from the central promise through proof to action.",
+      "Email sequence|Write three onboarding emails, each guiding the reader through one useful product action.",
+      "Short copy|Adapt the core message into six advertisements within distinct character limits and formats.",
+      "Microcopy|Rewrite form labels, validation messages and confirmations for a signup flow on mobile.",
+      "Editing|Build a style checklist and cut a sample draft by one quarter without losing meaning.",
+      "Reader testing|Ask volunteers to summarize the offer and revise passages that produce inconsistent interpretations.",
+      "Writing portfolio|Publish three polished campaign samples with original briefs, annotated revisions and final copy."
+    ]
+  ],
+  [
+    "Sales Manager",
+    "Design a sales process and a coaching system for a small team.",
+    "Principles of Marketing",
+    "https://openstax.org/details/books/principles-marketing",
+    "twentyhq/twenty",
+    [
+      "Market focus|Describe an ideal customer profile and document buying signals and reasons to disqualify leads.",
+      "Pipeline design|Define opportunity stages with specific entry and exit criteria and assign responsibilities for handoffs.",
+      "CRM setup|Create fictional account records and configure fields for owners, follow-up dates and deal status.",
+      "Discovery calls|Prepare questions for a practice call and summarize the buyer’s priorities in a follow-up note.",
+      "Demonstration|Create a short demonstration script connecting three product capabilities to a fictional buyer’s stated needs.",
+      "Objections|Build a response guide for common concerns with evidence and honest limits for each answer.",
+      "Proposals|Write a sample proposal detailing deliverables, exclusions, pricing assumptions and proposed next steps.",
+      "Forecasting|Build a weighted pipeline forecast from fictional opportunities and compare it with actual mock results.",
+      "Pipeline review|Identify stalled deals and assign a specific next action or closure reason to each.",
+      "Coaching|Score a recorded practice conversation with permission and create a targeted coaching plan.",
+      "Team planning|Estimate representative capacity using activity data and model two different territory assignments for coverage.",
+      "Sales portfolio|Deliver a team playbook with sample calls, CRM views, forecast sheets and coaching templates."
+    ]
+  ],
+  [
+    "Operations Manager",
+    "Redesign a service process and measure its effect on waiting times.",
+    "Principles of Management",
+    "https://openstax.org/details/books/principles-management",
+    "frappe/erpnext",
+    [
+      "Service mapping|Follow a sample support request from arrival to resolution and document every queue.",
+      "Demand profile|Group incoming requests by hour and weekday and chart peak periods using sample data.",
+      "Capacity|Estimate available staff hours and compare processing capacity with demand during each shift.",
+      "Bottlenecks|Measure processing times across stages and identify where unfinished work accumulates most quickly.",
+      "Standard work|Write step-by-step instructions for the slowest task and observe someone following them independently.",
+      "Quality control|Classify recurring errors and chart which causes account for the most repeated work.",
+      "Staffing|Design a shift roster that covers busy periods while preserving scheduled breaks and handovers.",
+      "Automation|Build a simple routing rule and test how it handles incomplete or ambiguous requests.",
+      "Service levels|Define response targets and create a dashboard showing overdue work by request type.",
+      "Pilot|Compare waiting times before and after a process change using equivalent demand samples.",
+      "Resilience|Rehearse a staffing shortage and write fallback instructions for prioritizing urgent customer requests.",
+      "Operations portfolio|Present the redesigned service process, staffing workbook and evidence from the improvement pilot."
+    ]
+  ],
+  [
+    "Management Consultant",
+    "Investigate a business problem and defend a recommendation in a client presentation.",
+    "Principles of Management",
+    "https://openstax.org/details/books/principles-management",
+    "mermaid-js/mermaid",
+    [
+      "Engagement scope|Write a mock client brief defining a decision, deadline and measurable business outcome.",
+      "Issue trees|Break a profit decline into nonoverlapping drivers and identify available evidence for each branch.",
+      "Hypotheses|Rank potential causes and specify the observation that would overturn each proposed explanation.",
+      "Research|Build a source register for competitor information and note publication dates and credibility concerns.",
+      "Market sizing|Estimate demand using population and usage assumptions and cross-check against an independent calculation.",
+      "Profit bridge|Quantify how pricing, volume and costs contributed to a fictional company’s changing margin.",
+      "Interviews|Conduct two practice stakeholder interviews and distinguish direct observations from your own interpretations.",
+      "Options|Develop three alternatives and compare implementation difficulty, expected impact and downside exposure for each.",
+      "Business case|Calculate implementation costs and payback under three scenarios and highlight the most sensitive inputs.",
+      "Storyline|Create a slide outline where each headline communicates a conclusion supported by visible evidence.",
+      "Implementation|Turn the recommendation into a phased rollout with owners, milestones and decision checkpoints.",
+      "Consulting portfolio|Deliver a ten-slide client presentation with supporting analysis and written responses to likely objections."
+    ]
+  ],
+  [
+    "Supply Chain Analyst",
+    "Model a distribution network and compare inventory and transport policies.",
+    "Operations Research",
+    "https://developers.google.com/optimization",
+    "google/or-tools",
+    [
+      "Network mapping|Diagram a fictional supplier network with warehouses, retail sites and lead times between locations.",
+      "Data preparation|Clean sample shipment records and reconcile product identifiers, quantities and units across source files.",
+      "Demand forecasting|Compare moving average forecasts against a seasonal baseline using a separate evaluation period.",
+      "Inventory segmentation|Rank products by annual consumption value and propose different review intervals for each group.",
+      "Replenishment|Simulate reorder points under variable demand and measure stockouts across multiple lead times.",
+      "Supplier performance|Create a scorecard comparing on-time delivery, defect rates and order completeness for sample suppliers.",
+      "Warehouse layout|Assign fast-moving products to nearby storage locations and estimate changes in picking distance.",
+      "Transportation|Construct a delivery distance matrix and compare routing options under vehicle capacity constraints.",
+      "Optimization|Build a small OR-Tools allocation model and verify that every shipment satisfies demand constraints.",
+      "Disruptions|Simulate a warehouse closure and calculate the additional delivery cost and unmet orders.",
+      "Tradeoffs|Chart inventory carrying costs against service levels for three alternative replenishment policies.",
+      "Logistics portfolio|Publish a network map, forecasting notebook and distribution proposal with documented operating assumptions."
+    ]
+  ],
+  [
+    "Growth Marketer",
+    "Build a measurable acquisition and retention experiment for a digital product.",
+    "Principles of Marketing",
+    "https://openstax.org/details/books/principles-marketing",
+    "PostHog/posthog",
+    [
+      "Activation|Choose a product and define the first user action that demonstrates its core benefit.",
+      "Funnel analysis|Map signup stages and calculate conversion losses at each step from sample event logs.",
+      "Instrumentation|Draft an event tracking plan with consistent properties and privacy-conscious data collection rules.",
+      "Cohorts|Group users by signup week and build a retention table using repeat activity.",
+      "Acquisition|Compare acquisition channels by activated users and explain how attribution assumptions affect the ranking.",
+      "Experiment design|Choose a measurable hypothesis and define a primary outcome, guardrail and stopping rule.",
+      "Landing pages|Create two page variants that differ in one meaningful element and document the expected effect.",
+      "Onboarding|Prototype a shorter setup flow and observe volunteers completing the activation task without assistance.",
+      "Lifecycle messaging|Write a consent-based reminder sequence triggered by incomplete setup and define exit conditions.",
+      "Analysis|Analyze a synthetic experiment and report uncertainty around the observed difference in conversion rates.",
+      "Prioritization|Rank follow-up experiments using measured drop-offs, potential impact and estimated implementation effort.",
+      "Growth portfolio|Publish an experiment report with funnel charts, variant screenshots and a clearly justified next decision."
+    ]
+  ],
+  [
+    "Venture Capital Analyst",
+    "Produce a research-backed sector map and a fictional investment committee memo.",
+    "Startup School",
+    "https://www.startupschool.org/",
+    "apache/echarts",
+    [
+      "Sector selection|Define a narrow technology market and write a thesis with three falsifiable assumptions.",
+      "Company sourcing|Collect twenty companies from public sources and record each product, audience and evidence date.",
+      "Landscape|Plot competitors by customer segment and business model and highlight crowded or underserved areas.",
+      "Market sizing|Build a bottom-up market estimate from customer counts and plausible annual contract ranges.",
+      "Business models|Compare recurring and transaction-based revenue using two fictional companies with identical customer counts.",
+      "Unit economics|Construct a sample acquisition and retention model and document assumptions driving customer lifetime estimates.",
+      "Product diligence|Walk through a publicly available product and document adoption barriers and competing customer alternatives.",
+      "Team research|Summarize public founder experience relevant to the product and list unresolved operating questions.",
+      "Ownership|Model a fictional financing round and calculate ownership changes under alternative share issuance assumptions.",
+      "Scenario analysis|Build a range of hypothetical company outcomes and identify what would invalidate the original thesis.",
+      "Committee writing|Write a two-page discussion memo separating verified facts, estimates and open diligence questions.",
+      "Research portfolio|Publish the market landscape, fictional case model and annotated memo with a source appendix."
+    ]
+  ]
+];
