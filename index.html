@@ -131,24 +131,15 @@
             <span>Admissions &amp; access</span>
             <span>Independent study library</span>
           </div>
-          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
+          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
             <div id="entry-progress-fill"></div>
           </div>
           <div class="entry-progress-labels">
-            <span id="entry-step-label">STEP 1 OF 2</span>
-            <span id="entry-done-label">0 OF 2 DONE</span>
+            <span id="entry-step-label">STEP 1 OF 1</span>
+            <span id="entry-done-label">0 OF 1 DONE</span>
           </div>
 
-          <form id="entry-step1" class="entry-step" novalidate>
-            <h3 id="entry-step1-title" tabindex="-1">Copy the post link</h3>
-            <p class="entry-instruction">Go back to the X post you came from, tap Share &rarr; Copy link, and paste it below.</p>
-            <label class="entry-label" for="entry-link">X POST LINK</label>
-            <input id="entry-link" name="post-link" type="text" inputmode="url" placeholder="https://x.com/ergodonx/status/..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="entry-error" aria-invalid="false">
-            <p id="entry-error" class="entry-error" role="alert" hidden></p>
-            <button id="entry-continue" class="entry-primary" type="submit">Continue</button>
-          </form>
-
-          <div id="entry-step2" class="entry-step" hidden>
+          <div id="entry-step2" class="entry-step">
             <h3 id="entry-step2-title" tabindex="-1">Follow @ergodonx</h3>
             <p class="entry-instruction">Follow @ergodonx on X to unlock all 50 career books, 600 monthly tasks, and your Class of 2027 Student ID.</p>
             <a id="entry-follow" class="entry-primary" href="https://x.com/ergodonx" target="_blank" rel="noopener noreferrer">Follow @ergodonx on X &#8599;</a>
@@ -156,7 +147,6 @@
               <p id="entry-wait-text" role="status" aria-live="polite">Opening your library in 5 seconds...</p>
               <div class="entry-wait-track"><div id="entry-wait-fill"></div></div>
             </div>
-            <button id="entry-back" class="entry-back" type="button">&larr; Back</button>
           </div>
 
           <div class="entry-card-footer">

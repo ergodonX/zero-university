@@ -1022,7 +1022,7 @@
   });
 
 
-  // Two-step entry gate
+  // Single-step entry gate (Follow @ergodonx)
   const entryGate = $('#entry-gate');
   let entryLocked = state.unlocked !== true;
   let entryVisible = false;
@@ -1031,33 +1031,6 @@
   let entryDeadline = 0;
   const entryBackground = [...document.body.children].filter(el => el !== entryGate && el.tagName !== 'SCRIPT');
 
-  function isXPostLink(value) {
-    const v = value.trim();
-    if (!v || /\s/.test(v)) return false;
-    return /^(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)\/[^/?#\s]+\/status\/\d+\/?(?:\?[^#\s]*)?(?:#[^\s]*)?$/i.test(v);
-  }
-
-  function setEntryStep(step, moveFocus) {
-    $('#entry-step1').hidden = step !== 1;
-    $('#entry-step2').hidden = step !== 2;
-    $('#entry-step-label').textContent = 'STEP ' + step + ' OF 2';
-    $('#entry-done-label').textContent = (step - 1) + ' OF 2 DONE';
-    $('#entry-progress').setAttribute('aria-valuenow', String(step - 1));
-    $('#entry-progress-fill').style.width = step === 1 ? '0%' : '50%';
-    if (moveFocus) {
-      if (step === 1) $('#entry-link').focus();
-      else $('#entry-step2-title').focus({ preventScroll: true });
-    }
-  }
-
-  function cancelEntryTimer() {
-    clearInterval(entryTimer);
-    entryTimer = null;
-    entryDeadline = 0;
-    $('#entry-wait').hidden = true;
-    $('#entry-wait-fill').style.width = '0%';
-  }
-
   function unlockEntry() {
     if (!entryLocked || entryGate.classList.contains('entry-closing')) return;
     clearInterval(entryTimer);
@@ -1065,8 +1038,8 @@
     state.unlocked = true;
     persist();
     $('#entry-progress-fill').style.width = '100%';
-    $('#entry-progress').setAttribute('aria-valuenow', '2');
-    $('#entry-done-label').textContent = '2 OF 2 DONE';
+    $('#entry-progress').setAttribute('aria-valuenow', '1');
+    $('#entry-done-label').textContent = '1 OF 1 DONE';
     entryGate.classList.add('entry-closing');
     document.documentElement.classList.remove('entry-pending');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1083,35 +1056,10 @@
     }, reduced ? 0 : 400);
   }
 
-  function showEntryError(message) {
-    const error = $('#entry-error');
-    error.textContent = message;
-    error.hidden = !message;
-    $('#entry-link').setAttribute('aria-invalid', String(!!message));
-  }
-
   if (entryLocked) {
     $('#entry-crest').innerHTML = crestSvg(44, 48);
     $('#entry-book-ai').innerHTML = coverMarkup(bySlug.get('ai-engineer'), false);
     $('#entry-book-quant').innerHTML = coverMarkup(bySlug.get('quant-trader'), false);
-    $('#entry-step1').addEventListener('submit', e => {
-      e.preventDefault();
-      const input = $('#entry-link');
-      if (!input.value.trim()) {
-        showEntryError('Paste the link to the X post you came from.');
-        input.focus();
-        return;
-      }
-      if (!isXPostLink(input.value)) {
-        showEntryError('Enter a valid X or Twitter post link, such as https://x.com/ergodonx/status/1234567890.');
-        input.focus();
-        return;
-      }
-      showEntryError('');
-      setEntryStep(2, true);
-    });
-
-    $('#entry-link').addEventListener('input', () => showEntryError(''));
 
     $('#entry-follow').addEventListener('click', startEntryTimer);
     $('#entry-follow').addEventListener('auxclick', e => {
@@ -1120,6 +1068,11 @@
 
     function startEntryTimer() {
       if (entryTimer !== null || !entryLocked || entryGate.classList.contains('entry-closing')) return;
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: 'follow-click', title: 'Gate Follow Click', event: true });
+        }
+      } catch (_) {}
       entryDeadline = Date.now() + 5000;
       $('#entry-wait').hidden = false;
       const tick = () => {
@@ -1133,12 +1086,6 @@
       entryTimer = setInterval(tick, 50);
       tick();
     }
-
-    $('#entry-back').addEventListener('click', () => {
-      if (entryGate.classList.contains('entry-closing')) return;
-      cancelEntryTimer();
-      setEntryStep(1, true);
-    });
 
     const scheduleEntry = () => {
       entryRevealTimer = setTimeout(revealEntry, 2500);
