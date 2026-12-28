@@ -54,6 +54,7 @@
           done: (parsed.done && typeof parsed.done === 'object') ? parsed.done : {}
         };
         if (parsed.unlocked === true) state.unlocked = true;
+        if (parsed.honors === true) state.honors = true;
       }
     }
   } catch (_) {
@@ -503,9 +504,12 @@
         const idx = +copyBtn.dataset.copyPrompt;
         const [mTitle, mTask] = book.units[idx].split('|');
         const details = window.ZERO_GUIDES.buildMonthDetails(book, idx, mTitle, mTask);
-        const prompt = window.ZERO_GUIDES.buildTutorPrompt(book, idx, mTitle, mTask, details);
+        let prompt = window.ZERO_GUIDES.buildTutorPrompt(book, idx, mTitle, mTask, details);
+        if (state.honors) {
+          prompt += '\n\nHONORS STUDY MODE: After each milestone, quiz me with 3 hard interview-level questions and grade my project output like a senior hiring manager.';
+        }
         markUsefulAction();
-        copyText(prompt, 'Tutor prompt copied — paste into ChatGPT or Claude');
+        copyText(prompt, state.honors ? 'Honors tutor prompt copied — paste into ChatGPT or Claude' : 'Tutor prompt copied — paste into ChatGPT or Claude');
       }
     };
   }
@@ -834,9 +838,9 @@
       const dx = artX + artBox + 62;
       const maxTextW = ix + iw - dx - 52;
 
-      ctx.fillStyle = '#69685f';
+      ctx.fillStyle = state.honors ? '#822b21' : '#69685f';
       ctx.font = '600 24px dm-sans, sans-serif';
-      ctx.fillText('INDEPENDENT STUDY PASS', dx, artY + 56);
+      ctx.fillText(state.honors ? 'HONORS STUDY PASS ★' : 'INDEPENDENT STUDY PASS', dx, artY + 56);
 
       // Learner Name (auto-fit if long)
       let nameSize = 72;
@@ -1022,7 +1026,7 @@
   });
 
 
-  // Single-step entry gate (Follow @ergodonx)
+  // Two-step entry gate: Step 1 mandatory Follow @ergodonx, Step 2 optional Honors copy-link boost
   const entryGate = $('#entry-gate');
   let entryLocked = state.unlocked !== true;
   let entryVisible = false;
@@ -1031,15 +1035,43 @@
   let entryDeadline = 0;
   const entryBackground = [...document.body.children].filter(el => el !== entryGate && el.tagName !== 'SCRIPT');
 
-  function unlockEntry() {
-    if (!entryLocked || entryGate.classList.contains('entry-closing')) return;
+  function isXPostLink(value) {
+    const v = value.trim();
+    if (!v || /\s/.test(v)) return false;
+    return /^(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)\/[^/?#\s]+\/status\/\d+\/?(?:\?[^#\s]*)?(?:#[^\s]*)?$/i.test(v);
+  }
+
+  function showEntryError(message) {
+    const error = $('#entry-error');
+    error.textContent = message;
+    error.hidden = !message;
+    $('#entry-link').setAttribute('aria-invalid', String(!!message));
+  }
+
+  function goToBonusStep() {
     clearInterval(entryTimer);
     entryTimer = null;
     state.unlocked = true;
     persist();
-    $('#entry-progress-fill').style.width = '100%';
+    $('#entry-step1').hidden = true;
+    $('#entry-step2').hidden = false;
+    $('#entry-step-label').textContent = 'STEP 2 OF 2 (OPTIONAL)';
+    $('#entry-done-label').textContent = 'BONUS BOOST';
     $('#entry-progress').setAttribute('aria-valuenow', '1');
-    $('#entry-done-label').textContent = '1 OF 1 DONE';
+    $('#entry-progress-fill').style.width = '60%';
+    $('#entry-step2-title').focus({ preventScroll: true });
+  }
+
+  function unlockEntry(withHonors) {
+    if (!entryLocked || entryGate.classList.contains('entry-closing')) return;
+    clearInterval(entryTimer);
+    entryTimer = null;
+    state.unlocked = true;
+    if (withHonors) state.honors = true;
+    persist();
+    $('#entry-progress-fill').style.width = '100%';
+    $('#entry-progress').setAttribute('aria-valuenow', '2');
+    $('#entry-done-label').textContent = withHonors ? 'HONORS UNLOCKED' : 'LIBRARY READY';
     entryGate.classList.add('entry-closing');
     document.documentElement.classList.remove('entry-pending');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1049,6 +1081,7 @@
       entryBackground.forEach(el => { el.inert = false; });
       lastTriggerEl = null;
       handleHash();
+      if (withHonors) showToast('Honors Study Mode unlocked');
       if (!activeModal) {
         const brand = $('#brand-link');
         brand.focus({ preventScroll: true });
@@ -1079,13 +1112,42 @@
         const remaining = Math.max(0, entryDeadline - Date.now());
         $('#entry-wait-fill').style.width = ((5000 - remaining) / 50) + '%';
         const seconds = Math.ceil(remaining / 1000);
-        const message = 'Opening your library in ' + seconds + (seconds === 1 ? ' second...' : ' seconds...');
+        const message = 'Verifying in ' + seconds + (seconds === 1 ? ' second...' : ' seconds...');
         if ($('#entry-wait-text').textContent !== message) $('#entry-wait-text').textContent = message;
-        if (remaining <= 0) unlockEntry();
+        if (remaining <= 0) goToBonusStep();
       };
       entryTimer = setInterval(tick, 50);
       tick();
     }
+
+    $('#entry-step2').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#entry-link');
+      if (!input.value.trim()) {
+        showEntryError('Paste the X post link to unlock Honors, or tap Skip below.');
+        input.focus();
+        return;
+      }
+      if (!isXPostLink(input.value)) {
+        showEntryError('Enter a valid X post link, such as https://x.com/ergodonx/status/1234567890.');
+        input.focus();
+        return;
+      }
+      showEntryError('');
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: 'copylink-honors', title: 'Honors Copy-Link Boost', event: true });
+        }
+      } catch (_) {}
+      unlockEntry(true);
+    });
+
+    $('#entry-link').addEventListener('input', () => showEntryError(''));
+
+    $('#entry-skip').addEventListener('click', () => {
+      if (entryGate.classList.contains('entry-closing')) return;
+      unlockEntry(false);
+    });
 
     revealEntry();
   } else {

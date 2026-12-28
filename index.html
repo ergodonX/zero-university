@@ -131,23 +131,33 @@
             <span>Admissions &amp; access</span>
             <span>Independent study library</span>
           </div>
-          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
+          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
             <div id="entry-progress-fill"></div>
           </div>
           <div class="entry-progress-labels">
-            <span id="entry-step-label">STEP 1 OF 1</span>
-            <span id="entry-done-label">0 OF 1 DONE</span>
+            <span id="entry-step-label">STEP 1 OF 2</span>
+            <span id="entry-done-label">REQUIRED</span>
           </div>
 
-          <div id="entry-step2" class="entry-step">
-            <h3 id="entry-step2-title" tabindex="-1">Follow @ergodonx</h3>
+          <div id="entry-step1" class="entry-step">
+            <h3 id="entry-step1-title" tabindex="-1">Follow @ergodonx</h3>
             <p class="entry-instruction">Follow @ergodonx on X to unlock all 50 career books, 600 monthly tasks, and your Class of 2027 Student ID.</p>
             <a id="entry-follow" class="entry-primary" href="https://x.com/ergodonx" target="_blank" rel="noopener noreferrer">Follow @ergodonx on X &#8599;</a>
             <div id="entry-wait" class="entry-wait" hidden>
-              <p id="entry-wait-text" role="status" aria-live="polite">Opening your library in 5 seconds...</p>
+              <p id="entry-wait-text" role="status" aria-live="polite">Verifying in 5 seconds...</p>
               <div class="entry-wait-track"><div id="entry-wait-fill"></div></div>
             </div>
           </div>
+
+          <form id="entry-step2" class="entry-step" novalidate hidden>
+            <h3 id="entry-step2-title" tabindex="-1">Unlock Honors Study Mode</h3>
+            <p class="entry-instruction">Optional boost: paste the X post link (Share &rarr; Copy link) to unlock senior-level AI tutor prompts, harder project grading, and the Honors badge on your 2027 Student ID.</p>
+            <label class="entry-label" for="entry-link">X POST LINK (OPTIONAL BONUS)</label>
+            <input id="entry-link" name="post-link" type="text" inputmode="url" placeholder="https://x.com/ergodonx/status/..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="entry-error" aria-invalid="false">
+            <p id="entry-error" class="entry-error" role="alert" hidden></p>
+            <button id="entry-continue" class="entry-primary" type="submit">Unlock Honors &amp; Enter Library</button>
+            <button id="entry-skip" class="entry-back" type="button">Skip, enter standard library &rarr;</button>
+          </form>
 
           <div class="entry-card-footer">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
