@@ -1087,11 +1087,7 @@
       tick();
     }
 
-    const scheduleEntry = () => {
-      entryRevealTimer = setTimeout(revealEntry, 2500);
-    };
-    if (document.readyState === 'complete') scheduleEntry();
-    else window.addEventListener('load', scheduleEntry, { once: true });
+    revealEntry();
   } else {
     document.documentElement.classList.remove('entry-pending');
     entryGate.hidden = true;
