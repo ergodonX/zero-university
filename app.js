@@ -53,6 +53,7 @@
           saved: Array.isArray(parsed.saved) ? parsed.saved.filter(Number.isInteger) : [],
           done: (parsed.done && typeof parsed.done === 'object') ? parsed.done : {}
         };
+        if (parsed.unlocked === true) state.unlocked = true;
       }
     }
   } catch (_) {
@@ -933,6 +934,7 @@
 
   // Hash routing
   function handleHash() {
+    if (entryLocked) return;
     const slug = window.location.hash.replace(/^#/, '').trim();
     if (!slug) {
       if (activeModal && activeModal.type === 'book') {
@@ -1018,6 +1020,194 @@
       }
     }
   });
+
+
+  // Two-step entry gate
+  const entryGate = $('#entry-gate');
+  let entryLocked = state.unlocked !== true;
+  let entryVisible = false;
+  let entryRevealTimer = null;
+  let entryTimer = null;
+  let entryDeadline = 0;
+  const entryBackground = [...document.body.children].filter(el => el !== entryGate && el.tagName !== 'SCRIPT');
+
+  function isXPostLink(value) {
+    const v = value.trim();
+    if (!v || /\s/.test(v)) return false;
+    return /^(?:https?:\/\/)?(?:(?:www|mobile)\.)?(?:x\.com|twitter\.com)\/[^/?#\s]+\/status\/\d+\/?(?:\?[^#\s]*)?(?:#[^\s]*)?$/i.test(v);
+  }
+
+  function setEntryStep(step, moveFocus) {
+    $('#entry-step1').hidden = step !== 1;
+    $('#entry-step2').hidden = step !== 2;
+    $('#entry-step-label').textContent = 'STEP ' + step + ' OF 2';
+    $('#entry-done-label').textContent = (step - 1) + ' OF 2 DONE';
+    $('#entry-progress').setAttribute('aria-valuenow', String(step - 1));
+    $('#entry-progress-fill').style.width = step === 1 ? '0%' : '50%';
+    if (moveFocus) {
+      if (step === 1) $('#entry-link').focus();
+      else $('#entry-step2-title').focus({ preventScroll: true });
+    }
+  }
+
+  function cancelEntryTimer() {
+    clearInterval(entryTimer);
+    entryTimer = null;
+    entryDeadline = 0;
+    $('#entry-wait').hidden = true;
+    $('#entry-wait-fill').style.width = '0%';
+  }
+
+  function unlockEntry() {
+    if (!entryLocked || entryGate.classList.contains('entry-closing')) return;
+    clearInterval(entryTimer);
+    entryTimer = null;
+    state.unlocked = true;
+    persist();
+    $('#entry-progress-fill').style.width = '100%';
+    $('#entry-progress').setAttribute('aria-valuenow', '2');
+    $('#entry-done-label').textContent = '2 OF 2 DONE';
+    entryGate.classList.add('entry-closing');
+    document.documentElement.classList.remove('entry-pending');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => {
+      entryLocked = false;
+      entryGate.hidden = true;
+      entryBackground.forEach(el => { el.inert = false; });
+      lastTriggerEl = null;
+      handleHash();
+      if (!activeModal) {
+        const brand = $('#brand-link');
+        brand.focus({ preventScroll: true });
+      }
+    }, reduced ? 0 : 400);
+  }
+
+  function showEntryError(message) {
+    const error = $('#entry-error');
+    error.textContent = message;
+    error.hidden = !message;
+    $('#entry-link').setAttribute('aria-invalid', String(!!message));
+  }
+
+  if (entryLocked) {
+    $('#entry-crest').innerHTML = crestSvg(44, 48);
+    $('#entry-book-ai').innerHTML = coverMarkup(bySlug.get('ai-engineer'), false);
+    $('#entry-book-quant').innerHTML = coverMarkup(bySlug.get('quant-trader'), false);
+    $('#entry-step1').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = $('#entry-link');
+      if (!input.value.trim()) {
+        showEntryError('Paste the link to the X post you came from.');
+        input.focus();
+        return;
+      }
+      if (!isXPostLink(input.value)) {
+        showEntryError('Enter a valid X or Twitter post link, such as https://x.com/ergodonx/status/1234567890.');
+        input.focus();
+        return;
+      }
+      showEntryError('');
+      setEntryStep(2, true);
+    });
+
+    $('#entry-link').addEventListener('input', () => showEntryError(''));
+
+    $('#entry-follow').addEventListener('click', startEntryTimer);
+    $('#entry-follow').addEventListener('auxclick', e => {
+      if (e.button === 1) startEntryTimer();
+    });
+
+    function startEntryTimer() {
+      if (entryTimer !== null || !entryLocked || entryGate.classList.contains('entry-closing')) return;
+      entryDeadline = Date.now() + 5000;
+      $('#entry-wait').hidden = false;
+      const tick = () => {
+        const remaining = Math.max(0, entryDeadline - Date.now());
+        $('#entry-wait-fill').style.width = ((5000 - remaining) / 50) + '%';
+        const seconds = Math.ceil(remaining / 1000);
+        const message = 'Opening your library in ' + seconds + (seconds === 1 ? ' second...' : ' seconds...');
+        if ($('#entry-wait-text').textContent !== message) $('#entry-wait-text').textContent = message;
+        if (remaining <= 0) unlockEntry();
+      };
+      entryTimer = setInterval(tick, 50);
+      tick();
+    }
+
+    $('#entry-back').addEventListener('click', () => {
+      if (entryGate.classList.contains('entry-closing')) return;
+      cancelEntryTimer();
+      setEntryStep(1, true);
+    });
+
+    const scheduleEntry = () => {
+      entryRevealTimer = setTimeout(revealEntry, 2500);
+    };
+    if (document.readyState === 'complete') scheduleEntry();
+    else window.addEventListener('load', scheduleEntry, { once: true });
+  } else {
+    document.documentElement.classList.remove('entry-pending');
+    entryGate.hidden = true;
+  }
+
+  function revealEntry() {
+    if (!entryLocked || entryVisible) return;
+    clearTimeout(entryRevealTimer);
+    entryVisible = true;
+    document.documentElement.classList.add('entry-pending');
+    entryGate.hidden = false;
+    entryBackground.forEach(el => { el.inert = true; });
+    entryGate.focus({ preventScroll: true });
+  }
+
+  function interceptEntryClick(e) {
+    if (!entryLocked || entryVisible) return;
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
+    const book = target.closest('[data-open]');
+    if (book) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const slug = book.getAttribute('data-open');
+      if (bySlug.has(slug) && window.location.hash !== '#' + slug) {
+        history.pushState(null, '', '#' + slug);
+      }
+      revealEntry();
+      return;
+    }
+    if (target.closest('#card')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      revealEntry();
+    }
+  }
+  document.addEventListener('click', interceptEntryClick, true);
+  document.addEventListener('auxclick', interceptEntryClick, true);
+
+  document.addEventListener('keydown', e => {
+    if (!entryLocked || !entryVisible) return;
+    e.stopImmediatePropagation();
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusable = [...entryGate.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex="0"]')]
+        .filter(el => el.getClientRects().length > 0);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === entryGate || !entryGate.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || active === entryGate || !entryGate.contains(active))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }, true);
+
 
   window.addEventListener('hashchange', handleHash);
   window.addEventListener('popstate', handleHash);

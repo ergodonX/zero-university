@@ -66,7 +66,7 @@
     <div id="follow-bar" class="follow-bar" hidden>
       <div class="follow-bar-text">
         <strong>Independent project by @ergodonx</strong>
-        <span>Free forever, no gates. Follow on X for new roadmaps and 2027 study updates.</span>
+        <span>Free forever. Follow on X for new roadmaps and 2027 study updates.</span>
       </div>
       <div class="follow-bar-actions">
         <a href="https://x.com/ergodonx" target="_blank" rel="noopener noreferrer" class="dark follow-cta">Follow @ergodonx &#8599;</a>
@@ -96,6 +96,77 @@
   <dialog id="modal" aria-modal="true"></dialog>
   <dialog id="copy-fallback" class="copy-dialog" aria-modal="true" aria-labelledby="copy-fallback-title"></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
+
+
+  <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title" tabindex="-1" hidden>
+    <div class="entry-panel">
+      <div class="entry-intro">
+        <div class="entry-brand">
+          <span id="entry-crest"></span>
+          <span class="entry-class">CLASS OF 2027</span>
+        </div>
+        <h2 id="entry-title">Zero University</h2>
+        <div class="entry-price">
+          <del>$1,000/yr</del>
+          <span class="entry-arrow" aria-hidden="true">&rarr;</span>
+          <strong>$0 Free forever</strong>
+        </div>
+        <p class="entry-subline">50 career roadmaps, 12 months each, 600 practical projects.</p>
+        <div class="entry-preview" aria-hidden="true">
+          <div class="entry-fan">
+            <div class="entry-book entry-book-ai" id="entry-book-ai"></div>
+            <div class="entry-book entry-book-quant" id="entry-book-quant"></div>
+          </div>
+          <div class="entry-preview-copy">
+            <span class="entry-preview-kicker">THE 2027 EDITION</span>
+            <span class="entry-preview-title">Pick a book.<br>Build your future.</span>
+            <span class="entry-preview-list">Technology<br>Finance<br>Business<br>Creative</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-right">
+        <div class="entry-card">
+          <div class="entry-card-top">
+            <span>Admissions &amp; access</span>
+            <span>Independent study library</span>
+          </div>
+          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
+            <div id="entry-progress-fill"></div>
+          </div>
+          <div class="entry-progress-labels">
+            <span id="entry-step-label">STEP 1 OF 2</span>
+            <span id="entry-done-label">0 OF 2 DONE</span>
+          </div>
+
+          <form id="entry-step1" class="entry-step" novalidate>
+            <h3 id="entry-step1-title" tabindex="-1">Copy the post link</h3>
+            <p class="entry-instruction">Go back to the X post you came from, tap Share &rarr; Copy link, and paste it below.</p>
+            <label class="entry-label" for="entry-link">X POST LINK</label>
+            <input id="entry-link" name="post-link" type="text" inputmode="url" placeholder="https://x.com/ergodonx/status/..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="entry-error" aria-invalid="false">
+            <p id="entry-error" class="entry-error" role="alert" hidden></p>
+            <button id="entry-continue" class="entry-primary" type="submit">Continue</button>
+          </form>
+
+          <div id="entry-step2" class="entry-step" hidden>
+            <h3 id="entry-step2-title" tabindex="-1">Follow @ergodonx</h3>
+            <p class="entry-instruction">Follow @ergodonx on X to unlock all 50 career books, 600 monthly tasks, and your Class of 2027 Student ID.</p>
+            <a id="entry-follow" class="entry-primary" href="https://x.com/ergodonx" target="_blank" rel="noopener noreferrer">Follow @ergodonx on X &#8599;</a>
+            <div id="entry-wait" class="entry-wait" hidden>
+              <p id="entry-wait-text" role="status" aria-live="polite">Opening your library in 5 seconds...</p>
+              <div class="entry-wait-track"><div id="entry-wait-fill"></div></div>
+            </div>
+            <button id="entry-back" class="entry-back" type="button">&larr; Back</button>
+          </div>
+
+          <div class="entry-card-footer">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+            <span>No account or payment required</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="tech.js"></script>
   <script src="business.js"></script>
