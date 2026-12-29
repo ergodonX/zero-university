@@ -40,6 +40,22 @@
     'blockchain-developer': {
       badge: 'Free local node & testnets',
       note: 'Use local Anvil/Hardhat nodes or free public testnets (Sepolia). Never spend real funds while learning.'
+    },
+    "ai-researcher": {
+          "badge": "Optional paid compute · free local/Colab path",
+          "note": "Dive into Deep Learning is free to read online. Run small models on CPU or Google Colab free tier instead of paid GPUs."
+    },
+    "digital-forensics": {
+          "badge": "Free tools · use sample evidence only",
+          "note": "Autopsy, Volatility 3 and Wireshark are free and open source. Practice only on public sample images and captures, never on devices you do not own."
+    },
+    "corporate-lawyer": {
+          "badge": "Free textbooks & public case law",
+          "note": "Business Law I Essentials and Cornell LII are free to read. This track is independent self-study of legal research and writing."
+    },
+    "behavioral-psychologist": {
+          "badge": "Free textbook · free jsPsych library",
+          "note": "OpenStax Psychology 2e and jsPsych are free. Run studies only with consenting adult volunteers and collect no unnecessary personal data."
     }
   };
 
@@ -743,6 +759,76 @@
       'Startup School · Exit Multiples & Return Scenarios',
       'Startup School · Writing an Investment Committee Memo',
       'Startup School · Capstone: Sector Thesis & Deal Pack'
+    ],
+    "ai-researcher": [
+          "Dive into Deep Learning · Preface & Ch. 1: Introduction",
+          "Dive into Deep Learning · Ch. 2: Preliminaries",
+          "Dive into Deep Learning · Ch. 3: Linear Neural Networks & Baselines",
+          "Dive into Deep Learning · Ch. 11: Attention Mechanisms & Transformers",
+          "Dive into Deep Learning · Ch. 9–10: Recurrent Models & Sequence Evaluation",
+          "EleutherAI lm-evaluation-harness · Task Design & Scoring",
+          "Dive into Deep Learning · Ch. 4–5: Model Selection & Error Inspection",
+          "Dive into Deep Learning · Ch. 5: Computation, Scaling & Efficiency",
+          "Hugging Face TRL · Supervised Fine-Tuning",
+          "Hugging Face TRL · Direct Preference Optimization",
+          "Transformer Circuits & ARENA · Mechanistic Interpretability Basics",
+          "Dive into Deep Learning · Capstone: Reproducible Research Report"
+    ],
+    "digital-forensics": [
+          "Autopsy Docs · Case Setup & Evidence Handling",
+          "Autopsy Docs · Data Sources & Image Integrity",
+          "Autopsy Docs · File System Analysis & Deleted Files",
+          "Autopsy Docs · Timeline Analysis",
+          "Volatility 3 Docs · Process Listing & Memory Basics",
+          "Wireshark User Guide · Capture Files & Conversations",
+          "Autopsy Docs · Log Ingest & Artifact Correlation",
+          "Autopsy Docs · Hash Lookup & Static File Triage",
+          "NIST Digital Evidence Guidance · Incident Timelines",
+          "Autopsy Docs · Reporting Sources & Case Notes",
+          "Autopsy Docs · Report Generation",
+          "Autopsy Docs · Capstone: Sanitized Case File"
+    ],
+    "gtm-engineer": [
+          "OpenStax Marketing · Ch. 1–3: Markets, Buyers & the Customer Journey",
+          "OpenStax Marketing · Ch. 6: Customer Data & Market Information",
+          "OpenStax Marketing · Ch. 6: Data Collection & Enrichment",
+          "OpenStax Marketing · Ch. 5: Segmentation & Lead Qualification",
+          "OpenStax Marketing · Ch. 15: Inbound Channels & Lead Routing",
+          "OpenStax Marketing · Ch. 15: Direct & Outbound Communication",
+          "OpenStax Marketing · Ch. 14: Marketing Automation Workflows",
+          "OpenStax Marketing · Ch. 6: Attribution & Channel Measurement",
+          "OpenStax Marketing · Ch. 2: Pipeline Metrics & Performance",
+          "OpenStax Marketing · Ch. 6: AI-Assisted Research & Data Quality",
+          "OpenStax Marketing · Ch. 6: Data Hygiene & Governance",
+          "OpenStax Marketing · Capstone: Revenue Operations Playbook"
+    ],
+    "corporate-lawyer": [
+          "OpenStax Business Law · Ch. 1: Introduction to Law & Legal Research",
+          "OpenStax Business Law · Contracts: Offer, Acceptance & Consideration",
+          "OpenStax Business Law · Contract Terms, Interpretation & Breach",
+          "OpenStax Business Law · Business Organizations & Entity Choice",
+          "OpenStax Business Law · Corporate Governance & Fiduciary Duties",
+          "OpenStax Business Law · Securities Regulation Basics",
+          "OpenStax Business Law · Mergers, Acquisitions & Deal Structure",
+          "OpenStax Business Law · Due Diligence & Transaction Documents",
+          "OpenStax Business Law · Administrative Law & Regulatory Compliance",
+          "Cornell LII · Reading Cases & Writing Legal Memoranda",
+          "OpenStax Business Law · Negotiation & Contract Drafting",
+          "OpenStax Business Law · Capstone: Corporate Matter File"
+    ],
+    "behavioral-psychologist": [
+          "OpenStax Psychology 2e · Ch. 1: Introduction to Psychology",
+          "OpenStax Psychology 2e · Ch. 2: Psychological Research",
+          "OpenStax Psychology 2e · Ch. 2: Ethics in Research",
+          "OpenStax Psychology 2e · Ch. 2: Experimental Design",
+          "OpenStax Psychology 2e · Ch. 2: Approaches to Research & Measurement",
+          "OpenStax Psychology 2e · Ch. 2: Analyzing Findings",
+          "OpenStax Psychology 2e · Ch. 2: Statistical Significance",
+          "OpenStax Psychology 2e · Ch. 7: Thinking & Intelligence",
+          "OpenStax Psychology 2e · Ch. 7: Biases & Decision Making",
+          "OpenStax Psychology 2e · Ch. 9: Lifespan & Psychological Testing",
+          "Noba Project · Research Methods & Replication",
+          "OpenStax Psychology 2e · Capstone: Behavioral Study Report"
     ]
   };
 

@@ -27,6 +27,17 @@
       slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     };
   });
+  // Added tracks keep their own shelf category (appended after the original 50)
+  const addedGroups = {
+    'ai-researcher': 1,
+    'digital-forensics': 1,
+    'gtm-engineer': 3,
+    'corporate-lawyer': 3,
+    'behavioral-psychologist': 4
+  };
+  books.forEach(b => {
+    if (Object.prototype.hasOwnProperty.call(addedGroups, b.slug)) b.group = addedGroups[b.slug];
+  });
   const bySlug = new Map(books.map(b => [b.slug, b]));
   const byId = new Map(books.map(b => [b.id, b]));
 
@@ -184,8 +195,8 @@
       const heading = savedOnly ? 'No saved books yet' : 'No matching careers';
       const copy = savedOnly
         ? 'Tap the bookmark icon on any textbook cover to keep it in your reading shelf.'
-        : 'Try a broader keyword or clear your active filters to browse all 50 career roadmaps.';
-      $('#books').innerHTML = '<div class="empty"><h3>' + heading + '</h3><p>' + copy + '</p><button type="button" class="light" id="empty-reset">Browse all 50 careers</button></div>';
+        : 'Try a broader keyword or clear your active filters to browse all 55 career roadmaps.';
+      $('#books').innerHTML = '<div class="empty"><h3>' + heading + '</h3><p>' + copy + '</p><button type="button" class="light" id="empty-reset">Browse all 55 careers</button></div>';
       const resetBtn = $('#empty-reset');
       if (resetBtn) resetBtn.onclick = resetFilters;
       return;
@@ -586,7 +597,7 @@
         '<div class="step-bar"><span class="active"></span><span></span></div>' +
         '<h2>Choose your career track</h2>' +
         '<p class="sub">Pick the textbook you are starting in 2027. Your engraving and roadmap link will be printed on the pass.</p>' +
-        '<input type="search" class="picker-search" id="picker-search" placeholder="Filter 50 careers..." aria-label="Filter careers">' +
+        '<input type="search" class="picker-search" id="picker-search" placeholder="Filter 55 careers..." aria-label="Filter careers">' +
         '<div class="picker-list" id="picker-list" role="listbox" aria-label="Career tracks">' +
           (filtered.length
             ? filtered.map(b =>

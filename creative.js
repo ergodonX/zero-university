@@ -313,5 +313,110 @@ window.creative = [
       "Creative review|Review every asset against the brief and document the revisions needed for a coherent series.",
       "Campaign lookbook|Publish a lookbook showing the initial brief, chosen concept, campaign applications and production credits."
     ]
+  ],
+  [
+      "AI Researcher",
+      "Reproduce a landmark model result and publish an evaluation report with honest failure analysis.",
+      "Dive into Deep Learning",
+      "https://d2l.ai/",
+      "EleutherAI/lm-evaluation-harness",
+      [
+          "Paper reading|Read Attention Is All You Need and write a two-page summary of the claim, architecture, experiments and stated limitations.",
+          "Reproduction setup|Set up a reproducible training environment with pinned versions, a fixed seed and a logged configuration file.",
+          "Baselines|Train a small baseline language model on a public text corpus and record the data split, loss curve and final perplexity.",
+          "Implementing attention|Implement scaled dot-product and multi-head attention from scratch and check outputs against a reference implementation.",
+          "Reproducing a result|Reproduce one published small-model result and write a table comparing your metrics with the numbers in the paper.",
+          "Evaluation design|Build a held-out evaluation set with written scoring rules before running any model, then score three open models.",
+          "Error analysis|Categorize at least fifty model failures into a small taxonomy and quote representative mistakes for each category.",
+          "Scaling laws|Train the same model at three sizes or compute budgets and plot loss against parameters and compute on log axes.",
+          "Post-training|Fine-tune a small open model on a narrow instruction set and compare helpfulness and regressions before and after.",
+          "Preference optimization|Build a small preference dataset with written labeling rules and run a lightweight DPO or reward-model experiment.",
+          "Mechanistic interpretability|Inspect attention patterns or activations for one behavior and test a simple ablation or activation patching intervention.",
+          "Research release|Publish a technical report with the reproduction, evaluation tables, scaling plot, interpretability notes, limitations and rerun instructions."
+      ]
+  ],
+  [
+      "Digital Forensics",
+      "Investigate a fictional incident using disk, memory and log evidence and write a chain-of-custody report.",
+      "Autopsy User Documentation",
+      "https://www.sleuthkit.org/autopsy/",
+      "sleuthkit/autopsy",
+      [
+          "Evidence handling|Write a chain-of-custody log for a fictional case and record who handled each exhibit, when and why.",
+          "Acquisition and hashing|Create a forensic copy of a sample disk image and verify matching hashes before and after the copy.",
+          "File system analysis|Open a public sample image in Autopsy and list deleted files, timestamps and full file paths.",
+          "Timelines|Build a timeline of file system activity and mark events that conflict with the stated user story.",
+          "Memory forensics|Load a public memory sample in Volatility 3 and list running processes with their parent relationships.",
+          "Packet analysis|Review a sample packet capture in Wireshark and summarize conversations, protocols and unusual destinations.",
+          "Log analysis|Normalize operating system and application logs into one timeline and flag gaps or clock inconsistencies.",
+          "Malware triage|Examine published indicators or a harmless test file statically and record file hashes, strings and metadata without running unknown binaries.",
+          "Incident response|Draft an incident timeline for the fictional case that separates confirmed facts from hypotheses.",
+          "OSINT|Collect public information relevant to the fictional case and cite every source with its access date.",
+          "Reporting|Write an examiner report with scope, methods, findings, limitations and a numbered exhibit list.",
+          "Case portfolio|Publish a sanitized case file with hash records, timeline, annotated screenshots and the final examiner report."
+      ]
+  ],
+  [
+      "GTM Engineer",
+      "Build a revenue workflow that enriches leads, routes them in a CRM and measures channel attribution.",
+      "Principles of Marketing",
+      "https://openstax.org/details/books/principles-marketing",
+      "twentyhq/twenty",
+      [
+          "Revenue mapping|Diagram how a fictional company finds, qualifies and closes customers and mark every manual handoff.",
+          "CRM architecture|Design CRM objects for accounts, contacts, deals and activities with required fields, stages and owners.",
+          "Data enrichment|Build a pipeline that fills missing company fields from a public dataset and logs unmatched rows with reasons.",
+          "Lead scoring|Define a scoring rule from firmographic and behavior signals and test it on fifty sample records.",
+          "Inbound routing|Route sample inbound form submissions to owners using written rules and record every exception.",
+          "Outbound automation|Write a consent-aware outbound sequence and define stop conditions for replies, bounces and opt-outs.",
+          "Workflow automation|Automate one repetitive handoff and compare the time spent before and after across a sample week.",
+          "Attribution|Assign sample opportunities to channels using two attribution models and explain why the rankings differ.",
+          "Pipeline reporting|Build a dashboard of stage conversion, cycle time and stale deals from a CRM export.",
+          "AI research workflows|Use an AI step to draft account research notes and check every claim against its source.",
+          "Data quality|Audit duplicates, missing fields and broken automations and publish a recurring cleanup checklist.",
+          "GTM portfolio|Publish the CRM schema, enrichment pipeline, attribution notes and a one-page operating playbook."
+      ]
+  ],
+  [
+      "Corporate Lawyer",
+      "Research a fictional corporate matter and write a clear legal memo with sources and open questions.",
+      "Business Law I Essentials",
+      "https://openstax.org/details/books/business-law-i-essentials",
+      "freelawproject/courtlistener",
+      [
+          "Legal research|Find the primary sources for one contract dispute and separate statutes, cases and commentary.",
+          "Contract formation|Outline offer, acceptance and consideration for three short hypothetical agreements and note where formation fails.",
+          "Contract review|Review a sample services agreement and list ambiguous clauses, missing terms and how risk is allocated.",
+          "Entity formation|Compare entity types for a fictional startup and list the governance documents each one needs.",
+          "Corporate governance|Draft a board consent and a simple conflict-of-interest checklist for a fictional company.",
+          "Securities basics|Summarize public disclosure duties using official investor education materials and cite every source.",
+          "M&A process|Map the stages of a fictional acquisition from letter of intent through signing and closing checklist.",
+          "Due diligence|Build a diligence request list covering contracts, equity, litigation, employment and regulatory filings.",
+          "Regulatory analysis|Read one public regulation and write a plain-language summary of who it applies to and what it requires.",
+          "Memo writing|Write a short memo using issue, rule, application and conclusion with pinpoint citations.",
+          "Negotiation markup|Mark fallback positions in a sample contract and explain the business reason for each proposed change.",
+          "Legal portfolio|Publish a research memo, a marked-up agreement and a closing checklist for the fictional matter."
+      ]
+  ],
+  [
+      "Behavioral Psychologist",
+      "Design a consent-based behavioral study and report the results with transparent statistics.",
+      "Psychology 2e",
+      "https://openstax.org/details/books/psychology-2e",
+      "jspsych/jsPsych",
+      [
+          "Foundations|Summarize three major perspectives in psychology and note what question each one tries to answer.",
+          "Research questions|Turn one everyday observation into a testable question with defined variables and a clear comparison.",
+          "Research ethics|Write a consent form for an adult online study covering purpose, withdrawal and the data deletion date.",
+          "Experimental design|Design a simple experiment with random assignment and list the confounds you will control.",
+          "Measurement|Build a short questionnaire and check whether each item asks about one idea clearly.",
+          "Descriptive statistics|Compute means, spread and distributions for a public or synthetic dataset and chart them.",
+          "Statistical inference|Run a basic comparison test and explain the result, its uncertainty and what it does not prove.",
+          "Cognitive experiments|Build a small reaction-time or memory task in jsPsych and pilot it for confusing instructions.",
+          "Behavioral economics|Design a choice task that tests a framing effect and predict the direction of the effect in advance.",
+          "Psychometrics|Check the internal consistency of a sample scale and discuss the limits of its reliability.",
+          "Literature review|Summarize five papers on one behavioral finding and note replications, failures to replicate and disagreements.",
+          "Study portfolio|Publish a preregistration-style study report with methods, analysis, limitations and anonymized data notes."
+      ]
   ]
 ];
