@@ -22,3 +22,7 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 Built by [ergodon](https://github.com/ergodonX) · [@ergodonx on X](https://x.com/ergodonx)
+
+## Community Support
+
+Zero University is and stays free ($0 tuition). A community-launched token (`ZEROUNI`, Solana CA: `UzbwMVNcGSurJ2uJm6Qh7PXjj6TMFKiDgEwZxNppump`) routes creator fees to support ongoing development and new tracks. Not launched by me and not financial advice.
