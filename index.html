@@ -202,6 +202,222 @@
   <script src="creative.js"></script>
   <script src="guides.js"></script>
   <script src="app.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const slots = {
+      'sponsor-main-shelf': {
+        key: 'zu_sv_main',
+        view: 'sponsor-view-main-shelf',
+        viewTitle: 'Sponsor View: Main Shelf',
+        click: 'sponsor-click-main-shelf',
+        clickTitle: 'Sponsor Click: Main Shelf'
+      },
+      'sponsor-career-track': {
+        key: 'zu_sv_track',
+        view: 'sponsor-view-career-track',
+        viewTitle: 'Sponsor View: Career Track',
+        click: 'sponsor-click-career-track',
+        clickTitle: 'Sponsor Click: Career Track'
+      }
+    };
+    const selector = '[data-umami-event="sponsor-main-shelf"], [data-umami-event="sponsor-career-track"]';
+    const memory = new Set();
+    const tracked = new Map();
+    let queue = [];
+    let poll = null;
+
+    function seen(key) {
+      if (memory.has(key)) return true;
+      try {
+        return window.sessionStorage.getItem(key) === '1';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function mark(key) {
+      memory.add(key);
+      try {
+        window.sessionStorage.setItem(key, '1');
+      } catch (_) {}
+    }
+
+    function deliver(item) {
+      if (item.provider === 'goatcounter') {
+        if (!(window.goatcounter && typeof window.goatcounter.count === 'function')) return false;
+        try {
+          window.goatcounter.count(item.data);
+        } catch (_) {}
+        return true;
+      }
+      if (!(window.umami && typeof window.umami.track === 'function')) return false;
+      try {
+        const result = window.umami.track(item.data);
+        if (result && typeof result.catch === 'function') result.catch(() => {});
+      } catch (_) {}
+      return true;
+    }
+
+    function flush() {
+      const now = Date.now();
+      queue = queue.filter(item => now <= item.expires && !deliver(item));
+      if (!queue.length && poll !== null) {
+        clearInterval(poll);
+        poll = null;
+      }
+    }
+
+    function enqueue(provider, data) {
+      const item = { provider, data, expires: Date.now() + 10000 };
+      if (!queue.some(q => q.provider === provider) && deliver(item)) return;
+      queue.push(item);
+      flush();
+      if (queue.length && poll === null) poll = setInterval(flush, 200);
+    }
+
+    function sendGoatCounter(path, title) {
+      enqueue('goatcounter', { path, title, event: true });
+    }
+
+    function sendUmami(path) {
+      if (window.umami && typeof window.umami.track === 'function' && !queue.some(q => q.provider === 'umami')) {
+        deliver({ provider: 'umami', data: path });
+      } else {
+        enqueue('umami', path);
+      }
+    }
+
+    function onClick(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      const target = e.target instanceof Element ? e.target : e.target && e.target.parentElement;
+      const el = target && target.closest(selector);
+      if (!el) return;
+      const slot = slots[el.getAttribute('data-umami-event')];
+      sendGoatCounter(slot.click, slot.clickTitle);
+    }
+
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+
+    if (!('IntersectionObserver' in window)) return;
+
+    function visible(el) {
+      if (!el.isConnected || document.visibilityState === 'hidden') return false;
+      const gate = document.getElementById('entry-gate');
+      if (gate && !gate.hidden && !gate.contains(el)) return false;
+      for (const dialog of document.querySelectorAll('dialog[open]')) {
+        if (!dialog.contains(el)) return false;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0 || !el.getClientRects().length) return false;
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') return false;
+      const width = Math.max(0, Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0));
+      const height = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+      return (width * height) / (rect.width * rect.height) >= 0.499;
+    }
+
+    function stop(el) {
+      const st = tracked.get(el);
+      if (st && st.timer !== null) clearTimeout(st.timer);
+      observer.unobserve(el);
+      tracked.delete(el);
+    }
+
+    function update(el) {
+      const st = tracked.get(el);
+      if (!st) return;
+      if (seen(st.slot.key)) {
+        stop(el);
+        return;
+      }
+      if (!st.intersecting || !visible(el)) {
+        if (st.timer !== null) {
+          clearTimeout(st.timer);
+          st.timer = null;
+        }
+        return;
+      }
+      if (st.timer !== null) return;
+      st.timer = setTimeout(() => {
+        st.timer = null;
+        if (tracked.get(el) !== st) return;
+        if (seen(st.slot.key)) {
+          stop(el);
+          return;
+        }
+        if (!st.intersecting || !visible(el)) return;
+        mark(st.slot.key);
+        for (const [other, otherState] of tracked) {
+          if (otherState.slot.key === st.slot.key) stop(other);
+        }
+        sendGoatCounter(st.slot.view, st.slot.viewTitle);
+        sendUmami(st.slot.view);
+      }, 500);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const st = tracked.get(entry.target);
+        if (!st) return;
+        st.intersecting = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        update(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    function refresh() {
+      for (const el of tracked.keys()) {
+        if (!el.isConnected) stop(el);
+      }
+      document.querySelectorAll(selector).forEach(el => {
+        const slot = slots[el.getAttribute('data-umami-event')];
+        if (seen(slot.key)) {
+          if (tracked.has(el)) stop(el);
+          return;
+        }
+        if (!tracked.has(el)) {
+          tracked.set(el, { slot, intersecting: false, timer: null });
+          observer.observe(el);
+        } else {
+          update(el);
+        }
+      });
+      if (seen('zu_sv_main') && seen('zu_sv_track')) mutations.disconnect();
+    }
+
+    const mutations = new MutationObserver(records => {
+      const relevant = records.some(record => {
+        if (record.type === 'attributes') {
+          const t = record.target;
+          return t === document.documentElement || t.matches('dialog, #entry-gate, ' + selector) || !!t.querySelector(selector);
+        }
+        if ([...tracked.keys()].some(el => !el.isConnected)) return true;
+        return [...record.addedNodes].some(node => node instanceof Element && (node.matches(selector) || node.querySelector(selector)));
+      });
+      if (relevant) refresh();
+    });
+
+    function init() {
+      mutations.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['hidden', 'open', 'class', 'style']
+      });
+      document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', refresh));
+      document.addEventListener('visibilitychange', refresh);
+      window.addEventListener('pageshow', refresh);
+      window.addEventListener('hashchange', refresh);
+      window.addEventListener('resize', refresh);
+      refresh();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+    else init();
+  })();
+  </script>
   <script data-goatcounter="https://zerouni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="3a9c4182-f196-4309-8a98-17575679dec5"></script>
 </body>
