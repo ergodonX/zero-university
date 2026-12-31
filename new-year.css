@@ -1,0 +1,143 @@
+
+/* New Year 2027 edition */
+.ny-strip{
+  position:relative;
+  margin-top:20px;
+  padding:10px 12px 10px 16px;
+  display:flex;
+  align-items:center;
+  gap:24px;
+  min-width:0;
+  color:#1c1715;
+  background:#faf6ee;
+  border-top:1px solid rgba(31,77,54,.65);
+  border-bottom:3px double rgba(31,77,54,.65);
+}
+.ny-count{display:flex;align-items:center;gap:13px;flex:0 0 auto;min-width:0}
+.ny-pines{display:block;flex:none;color:#1f4d36}
+.ny-time{display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+#ny-status{
+  font:600 10.5px/1.2 var(--sans);
+  letter-spacing:1.5px;
+  color:#1f4d36;
+  text-transform:uppercase;
+}
+.ny-countdown{
+  font:500 23px/1.1 var(--serif);
+  letter-spacing:-.4px;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:#1c1715;
+}
+.ny-strip.is-live #ny-status{font:500 21px/1.2 var(--serif);letter-spacing:0;text-transform:none}
+.ny-messages{
+  flex:1;
+  min-width:0;
+  display:grid;
+  align-items:center;
+  align-self:stretch;
+  padding-left:24px;
+  border-left:1px solid rgba(31,77,54,.22);
+}
+.ny-message{
+  grid-area:1 / 1;
+  font:400 italic 18px/1.3 var(--serif);
+  font-style:italic;
+  color:#1c1715;
+  letter-spacing:-.15px;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(3px);
+  transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s;
+}
+.ny-message.is-active{
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  transition:opacity .45s ease,transform .45s ease,visibility 0s;
+}
+.ny-message span{color:#822b21;font-style:normal;padding:0 3px}
+.ny-snow-toggle{
+  flex:none;
+  width:32px;
+  height:32px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(31,77,54,.22);
+  border-radius:50%;
+  color:#1f4d36;
+}
+.ny-snow-toggle[aria-pressed="false"]{color:#777268;border-color:rgba(28,23,21,.15)}
+.ny-snow-toggle[aria-pressed="false"] svg{opacity:.4}
+section small.ny-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:8px;line-height:1.4}
+section small.ny-kicker::before{display:none}
+.ny-sprig{width:29px;height:17px;flex:none;color:#1f4d36}
+.ny-kicker .ny-edition{color:#1f4d36}
+.ny-snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+  opacity:.38;
+}
+@media(max-width:1050px){
+  .ny-strip{gap:16px}
+  .ny-messages{padding-left:16px}
+  .ny-message{font-size:16px}
+}
+@media(max-width:760px){
+  .ny-strip{
+    margin-top:12px;
+    padding:10px 11px 11px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px 8px;
+  }
+  .ny-count{gap:9px}
+  .ny-pines{width:49px;height:29px}
+  .ny-time{
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:2px 8px;
+  }
+  #ny-status{font-size:9.5px;letter-spacing:.8px}
+  .ny-countdown{font-size:19px}
+  .ny-strip.is-live #ny-status{font-size:17px;letter-spacing:0}
+  .ny-messages{grid-column:1 / -1;padding:8px 0 0;border-left:0;border-top:1px solid rgba(31,77,54,.18)}
+  .ny-message{font-size:15px;line-height:1.3}
+  .ny-snow-toggle{width:30px;height:30px}
+  section small.ny-kicker{font-size:10px;letter-spacing:1.1px;gap:6px}
+  .ny-sprig{width:23px;height:14px}
+}
+.intro.ny-intro{margin-top:26px}
+@media(max-width:760px){.intro.ny-intro{margin-top:19px}}
+@media(max-width:350px){
+  .ny-pines{display:none}
+  section small.ny-kicker{letter-spacing:.7px;font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ny-snow,.ny-snow-toggle{display:none!important}
+  .ny-message,.ny-message.is-active{transition:none;transform:none}
+}
+@media print{.ny-snow{display:none}}
+
+@media(min-width:761px){
+  .ny-strip{width:min(1180px,100%);margin-left:auto;margin-right:auto}
+}
+@media(max-width:760px){
+  .ny-count{grid-column:1;grid-row:1}
+  .ny-snow-toggle{grid-column:2;grid-row:1;justify-self:end}
+  .ny-messages{grid-column:1 / -1;grid-row:2;text-wrap:balance}
+}
+.ny-snow{opacity:.46}
+@media(max-width:760px){
+  .ny-message{text-wrap:wrap}
+  .ny-message span{display:block;height:0;font-size:0;line-height:0;padding:0;overflow:hidden}
+}
+
+/* Compact 3-snowflake toggle override */
+.ny-snow-toggle{width:auto!important;min-width:56px;padding:0 9px;gap:3px;border-radius:999px;}
