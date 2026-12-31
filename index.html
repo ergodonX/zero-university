@@ -20,6 +20,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="new-year.css">
 </head>
 <body>
   <div id="storage-banner" class="storage-banner" role="alert" hidden>
@@ -44,23 +45,37 @@
       </nav>
     </div>
   </header>
-<div class="ca-strip" style="margin:12px auto 0;padding:10px 16px;max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid rgba(130,43,33,.28);border-radius:10px;background:#fffbf3;font-size:13px;color:#2b221e;">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
-          <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:#822b21;color:#fff9ee;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;">Support the Library</span>
-          <span style="font-weight:600;">ZEROUNI token (helps fund new tracks):</span>
-          <code id="zerouniCaCode" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#f3ebdc;padding:3px 7px;border-radius:6px;word-break:break-all;user-select:all;">BKG6cXTgCXycd4tw5LuS1hMsTrBXm4FXMDpL4TZcpump</code>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" id="copyCaBtn" onclick="navigator.clipboard&&navigator.clipboard.writeText('BKG6cXTgCXycd4tw5LuS1hMsTrBXm4FXMDpL4TZcpump');this.textContent='Copied';setTimeout(()=>this.textContent='Copy CA',1800)" style="cursor:pointer;border:1px solid #822b21;background:#fff9ee;color:#822b21;font-weight:600;font-size:12px;padding:5px 11px;border-radius:7px;">Copy CA</button>
-          <a href="https://pump.fun/coin/BKG6cXTgCXycd4tw5LuS1hMsTrBXm4FXMDpL4TZcpump" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border:1px solid #822b21;background:#822b21;color:#fff9ee;font-weight:600;font-size:12px;padding:5px 11px;border-radius:7px;">pump.fun &#8599;</a>
+<main class="wrap">
+    <aside class="ny-strip" id="ny-strip" aria-label="New Year 2027">
+      <div class="ny-count">
+        <svg class="ny-pines" viewBox="0 0 72 42" width="66" height="39" fill="none" aria-hidden="true">
+          <g transform="translate(0 13) scale(.72)"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path fill="#f1ebdd" d="M16 6 21.8 13.5l-2.7-.3 6.4 7.3-3.5-.4L29 28.2c-4.5 1.7-8.6 1-13 2-4.4-1-8.5-.3-13-2l6.5-7.9-3.5.4 6.4-7.3-2.7.3Z"/><path d="M16 12v22M13.5 34h5M10.4 21.5 16 17l5.6 4.5M7 27.3l9-6.5 9 6.5M16 25l-2.7 3.5M16 25l2.7 3.5M12.5 13.8 16 11l3.5 2.8"/></g></g>
+          <g transform="translate(48.96 13) scale(.72)"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path fill="#f1ebdd" d="M16 6 21.8 13.5l-2.7-.3 6.4 7.3-3.5-.4L29 28.2c-4.5 1.7-8.6 1-13 2-4.4-1-8.5-.3-13-2l6.5-7.9-3.5.4 6.4-7.3-2.7.3Z"/><path d="M16 12v22M13.5 34h5M10.4 21.5 16 17l5.6 4.5M7 27.3l9-6.5 9 6.5M16 25l-2.7 3.5M16 25l2.7 3.5M12.5 13.8 16 11l3.5 2.8"/></g></g>
+          <path d="M3 38.5h66" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+          <g transform="translate(18 2) scale(1.07)">
+            <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path fill="#f1ebdd" d="M16 6 21.8 13.5l-2.7-.3 6.4 7.3-3.5-.4L29 28.2c-4.5 1.7-8.6 1-13 2-4.4-1-8.5-.3-13-2l6.5-7.9-3.5.4 6.4-7.3-2.7.3Z"/><path d="M16 12v22M13.5 34h5M10.4 21.5 16 17l5.6 4.5M7 27.3l9-6.5 9 6.5M16 25l-2.7 3.5M16 25l2.7 3.5M12.5 13.8 16 11l3.5 2.8"/></g>
+            <path d="m16 0 .9 2.2 2.3.2-1.8 1.5.5 2.2-1.9-1.2-1.9 1.2.5-2.2-1.8-1.5 2.3-.2Z" fill="#822b21"/>
+          </g>
+        </svg>
+        <div class="ny-time" role="timer" aria-live="off">
+          <span id="ny-status">2027 LOCK-IN STARTS IN</span>
+          <span id="ny-countdown" class="ny-countdown"></span>
         </div>
       </div>
-
-
-  <main class="wrap">
-    <div class="intro">
+      <div class="ny-messages" id="ny-messages">
+        <p class="ny-message is-active">“i'll lock in next year” starts tomorrow <span>·</span> pick your 2027 track before midnight</p>
+        <p class="ny-message">new year, $0 tuition, zero excuses</p>
+        <p class="ny-message">55 careers ready for day 1 of 2027</p>
+      </div>
+      <button type="button" class="ny-snow-toggle" id="ny-snow-toggle" aria-label="Snowfall" aria-pressed="true" title="Pause snowfall">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.6 10.2l3.4-.8-.9-3.3M17.9 17.9l-.9-3.3 3.4-.8M3.6 13.8l3.4.8-.9 3.3M17.9 6.1l-.9 3.3 3.4.8"/>
+        </svg>
+      </button>
+    </aside>
+    <div class="intro ny-intro">
       <section>
-        <small>CLASS OF 2027</small>
+        <small class="ny-kicker"><svg class="ny-sprig" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18 26 3M7 15 5 8m2 7 7 1M12 12l-1-7m1 7 7 1M17 9l-1-6m1 6 6 .5M22 6l-1-4m1 4 5 .2M7 15H2m5 0-1 4"/></svg><span>CLASS OF 2027</span><span aria-hidden="true">·</span><span class="ny-edition">NEW YEAR EDITION</span></small>
         <h1>Career Library</h1>
         <p>55 career roadmaps, 12 months each. Free for everyone.</p>
       </section>
@@ -212,7 +227,9 @@
   <script src="business.js"></script>
   <script src="creative.js"></script>
   <script src="guides.js"></script>
+  <canvas id="ny-snow" class="ny-snow" aria-hidden="true" hidden></canvas>
   <script src="app.js"></script>
+  <script src="new-year.js"></script>
   <script>
   (function () {
     'use strict';
