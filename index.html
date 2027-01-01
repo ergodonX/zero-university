@@ -19,7 +19,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="shortcut icon" href="favicon.ico">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=open1">
   <link rel="stylesheet" href="new-year.css?v=2">
 </head>
 <body>
@@ -31,6 +31,7 @@
 
   <header>
     <div class="wrap">
+      <div class="header-brand">
       <a href="#" class="brand" id="brand-link">
         <svg viewBox="0 0 50 54" width="40" height="43" fill="#822b21" aria-hidden="true">
           <path d="M2 3Q13 5 25 0Q37 5 48 3V24Q47 42 25 53Q3 42 2 24Z"/>
@@ -39,6 +40,8 @@
         </svg>
         <span>Zero University</span>
       </a>
+        <a class="creator-credit" href="https://x.com/ergodonX" target="_blank" rel="noopener noreferrer">by @ergodonX</a>
+      </div>
       <nav aria-label="Primary">
         <button id="saves" type="button" class="saves-btn" aria-pressed="false"></button>
         <button class="dark" id="card" type="button">Student ID &#8599;</button>
@@ -153,82 +156,12 @@
   <div id="toast" role="status" aria-live="polite"></div>
 
 
-  <div id="entry-gate" class="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-title" tabindex="-1" hidden>
-    <div class="entry-panel">
-      <div class="entry-intro">
-        <div class="entry-brand">
-          <span id="entry-crest"></span>
-          <span class="entry-class">CLASS OF 2027</span>
-        </div>
-        <h2 id="entry-title">Zero University</h2>
-        <div class="entry-price">
-          <del>$1,000/yr</del>
-          <span class="entry-arrow" aria-hidden="true">&rarr;</span>
-          <strong>$0 Free forever</strong>
-        </div>
-        <p class="entry-subline">55 career roadmaps, 12 months each, 660 practical projects.</p>
-        <div class="entry-preview" aria-hidden="true">
-          <div class="entry-fan">
-            <div class="entry-book entry-book-ai" id="entry-book-ai"></div>
-            <div class="entry-book entry-book-quant" id="entry-book-quant"></div>
-          </div>
-          <div class="entry-preview-copy">
-            <span class="entry-preview-kicker">THE 2027 EDITION</span>
-            <span class="entry-preview-title">Pick a book.<br>Build your future.</span>
-            <span class="entry-preview-list">Technology<br>Finance<br>Business<br>Creative</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="entry-right">
-        <div class="entry-card">
-          <div class="entry-card-top">
-            <span>Admissions &amp; access</span>
-            <span>Independent study library</span>
-          </div>
-          <div id="entry-progress" class="entry-progress" role="progressbar" aria-label="Library access progress" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0">
-            <div id="entry-progress-fill"></div>
-          </div>
-          <div class="entry-progress-labels">
-            <span id="entry-step-label">STEP 1 OF 2</span>
-            <span id="entry-done-label">REQUIRED</span>
-          </div>
-
-          <div id="entry-step1" class="entry-step">
-            <h3 id="entry-step1-title" tabindex="-1">Follow @ergodonx</h3>
-            <p class="entry-instruction">Follow @ergodonx on X to unlock all 55 career books, 660 monthly tasks, and your Class of 2027 Student ID.</p>
-            <a id="entry-follow" class="entry-primary" href="https://x.com/ergodonx" target="_blank" rel="noopener noreferrer">Follow @ergodonx on X &#8599;</a>
-            <div id="entry-wait" class="entry-wait" hidden>
-              <p id="entry-wait-text" role="status" aria-live="polite">Verifying in 5 seconds...</p>
-              <div class="entry-wait-track"><div id="entry-wait-fill"></div></div>
-            </div>
-          </div>
-
-          <form id="entry-step2" class="entry-step" novalidate hidden>
-            <h3 id="entry-step2-title" tabindex="-1">Unlock Honors Study Mode</h3>
-            <p class="entry-instruction">Optional boost: paste the X post link (Share &rarr; Copy link) to unlock senior-level AI tutor prompts, harder project grading, and the Honors badge on your 2027 Student ID.</p>
-            <label class="entry-label" for="entry-link">X POST LINK (OPTIONAL BONUS)</label>
-            <input id="entry-link" name="post-link" type="text" inputmode="url" placeholder="https://x.com/ergodonx/status/..." autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="entry-error" aria-invalid="false">
-            <p id="entry-error" class="entry-error" role="alert" hidden></p>
-            <button id="entry-continue" class="entry-primary" type="submit">Unlock Honors &amp; Enter Library</button>
-            <button id="entry-skip" class="entry-back" type="button">Skip, enter standard library &rarr;</button>
-          </form>
-
-          <div class="entry-card-footer">
-            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
-            <span>No account or payment required</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script src="tech.js"></script>
   <script src="business.js"></script>
   <script src="creative.js"></script>
   <script src="guides.js"></script>
   <canvas id="ny-snow" class="ny-snow" aria-hidden="true" hidden></canvas>
-  <script src="app.js"></script>
+  <script src="app.js?v=open1"></script>
   <script src="new-year.js?v=2"></script>
   <script>
   (function () {

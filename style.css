@@ -56,6 +56,25 @@ header .wrap,.intro,.filters{justify-content:space-between}
 header .wrap{height:82px}
 .brand{font:600 27px var(--serif);letter-spacing:-1.2px;gap:12px}
 .brand:hover{opacity:.9}
+.header-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.creator-credit{
+  padding-left:16px;
+  border-left:1px solid var(--line);
+  color:var(--muted);
+  font-family:var(--serif);
+  font-size:16px;
+  font-style:italic;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.creator-credit:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:860px){
+  .header-brand{flex-direction:column;align-items:flex-start;gap:3px}
+  .creator-credit{padding-left:35px;border-left:0;font-size:12px;line-height:1}
+}
+@media(min-width:651px) and (max-width:860px){
+  .creator-credit{padding-left:52px;font-size:13px}
+}
 nav{gap:16px;font-size:15px;font-weight:600}
 .saves-btn{
   gap:8px;
@@ -1272,4 +1291,12 @@ body > header,body > main,body > #storage-banner{transition:filter 260ms ease}
   .sponsor-strip{padding:14px}
   .sponsor-slot{flex-direction:column;align-items:flex-start;padding:16px}
   .sponsor-cta{width:100%;justify-content:center}
+}
+@media(max-width:350px){
+  .header-brand{gap:1px}
+  .brand{font-size:17px;line-height:1.05;white-space:nowrap;gap:5px}
+  nav{gap:4px}
+  nav .dark{white-space:nowrap;padding:9px 8px}
+  .saves-btn{padding:8px 5px}
+  .creator-credit{padding-left:0;font-size:11px;line-height:11px}
 }
